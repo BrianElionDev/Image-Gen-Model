@@ -1,0 +1,45 @@
+# CPU-optimized configuration for fast image generation
+
+model:
+  name: "CompVis/stable-diffusion-v1-4" # Try v1-4 instead of v1-5
+  device: "cpu"
+  torch_dtype: "float32"
+  enable_memory_efficient_attention: true
+  enable_cpu_offload: true # Enable for CPU memory efficiency
+
+generation:
+  num_inference_steps: 20 # Reduced from 50 for speed
+  guidance_scale: 7.5
+  width: 512
+  height: 512
+  num_images_per_prompt: 1
+  seed: null
+
+training:
+  learning_rate: 1e-4
+  batch_size: 1
+  num_epochs: 100
+  gradient_accumulation_steps: 1
+  max_grad_norm: 1.0
+  warmup_steps: 500
+  save_steps: 500
+  logging_steps: 10
+  output_dir: "./outputs"
+  dataloader_num_workers: 2 # Reduced for CPU
+  mixed_precision: "no" # Disabled for CPU
+  gradient_checkpointing: true
+
+data:
+  dataset_path: "./data/datasets"
+  image_size: 512
+  center_crop: true
+  random_flip: true
+  caption_column: "caption"
+  image_column: "image"
+  max_train_samples: null
+  validation_split: 0.1
+
+# Paths
+project_root: "."
+config_path: "./configs"
+model_cache_dir: "./data/models"
