@@ -1,0 +1,827 @@
+Metadata-Version: 2.4
+Name: image-gen-model
+Version: 0.1.0
+Summary: A comprehensive package for creating and fine-tuning image generation models
+Home-page: https://github.com/brianelion/image-gen-model
+Author: Brian Elion
+Author-email: Brian Elion <brian@example.com>
+License: MIT
+Project-URL: Homepage, https://github.com/brianelion/image-gen-model
+Project-URL: Repository, https://github.com/brianelion/image-gen-model
+Project-URL: Documentation, https://github.com/brianelion/image-gen-model#readme
+Project-URL: Bug Tracker, https://github.com/brianelion/image-gen-model/issues
+Classifier: Development Status :: 3 - Alpha
+Classifier: Intended Audience :: Developers
+Classifier: Intended Audience :: Science/Research
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Operating System :: OS Independent
+Classifier: Programming Language :: Python :: 3
+Classifier: Programming Language :: Python :: 3.8
+Classifier: Programming Language :: Python :: 3.9
+Classifier: Programming Language :: Python :: 3.10
+Classifier: Programming Language :: Python :: 3.11
+Classifier: Topic :: Scientific/Engineering :: Artificial Intelligence
+Classifier: Topic :: Software Development :: Libraries :: Python Modules
+Requires-Python: >=3.8
+Description-Content-Type: text/markdown
+Requires-Dist: torch>=2.0.0
+Requires-Dist: torchvision>=0.15.0
+Requires-Dist: diffusers>=0.21.0
+Requires-Dist: transformers>=4.30.0
+Requires-Dist: accelerate>=0.20.0
+Requires-Dist: Pillow>=9.5.0
+Requires-Dist: numpy>=1.24.0
+Requires-Dist: PyYAML>=6.0
+Requires-Dist: tqdm>=4.65.0
+Provides-Extra: dev
+Requires-Dist: pytest>=7.4.0; extra == "dev"
+Requires-Dist: black>=23.0.0; extra == "dev"
+Requires-Dist: flake8>=6.0.0; extra == "dev"
+Requires-Dist: mypy>=1.5.0; extra == "dev"
+Requires-Dist: pre-commit>=3.0.0; extra == "dev"
+Provides-Extra: training
+Requires-Dist: wandb>=0.15.0; extra == "training"
+Requires-Dist: tensorboard>=2.13.0; extra == "training"
+Requires-Dist: deepspeed>=0.10.0; extra == "training"
+Provides-Extra: performance
+Requires-Dist: xformers>=0.0.20; extra == "performance"
+Requires-Dist: flash-attn>=2.0.0; extra == "performance"
+Dynamic: author
+Dynamic: home-page
+Dynamic: requires-python
+
+# 🖼️ Image Generation Model
+
+A comprehensive Python package for creating and fine-tuning image generation models using Stable Diffusion and other diffusion models. This project provides a complete framework for both generating images and training custom models, designed for both beginners and advanced users.
+
+## 🧠 What Are Image Generation Models?
+
+Image generation models are AI systems that create images from text descriptions. They work through a sophisticated process:
+
+### The Science Behind Image Generation
+
+**1. Neural Networks (The AI Brain)**
+
+- **What they are**: Computer systems inspired by how human brains process information
+- **How they learn**: By analyzing millions of image-text pairs to understand patterns
+- **What they do**: Convert text descriptions into mathematical representations that guide image creation
+
+**2. Diffusion Process (The Creative Algorithm)**
+
+```
+Random Noise → Step 1 → Step 2 → ... → Step 50 → Final Image
+     📺           🎨        🎨              🎨         🖼️
+   (Static)    (Blurry)   (Better)      (Clear)   (Perfect)
+```
+
+- **Starting point**: Pure random noise (like TV static)
+- **Process**: Gradually "denoises" the image step by step
+- **Guidance**: Uses your text prompt to guide what the final image should look like
+- **Result**: A coherent, detailed image matching your description
+
+**3. Text Understanding (Natural Language Processing)**
+
+- **Tokenization**: Breaks your text into smaller pieces the AI can understand
+- **Embedding**: Converts words into mathematical vectors
+- **Context**: Understands relationships between words and concepts
+- **Guidance**: Uses this understanding to steer the image generation process
+
+### Why This Matters
+
+- **Creativity**: Generate any image you can describe in words
+- **Speed**: Create images in seconds that would take hours to draw
+- **Customization**: Train models on your own data for specific styles
+- **Accessibility**: No artistic skills required - just describe what you want
+
+## 🚀 Features
+
+### Image Generation
+
+- **Multiple Models**: Support for Stable Diffusion v1.5, SDXL, and other diffusion models
+- **Flexible Configuration**: YAML-based configuration system for easy customization
+- **Device Support**: Automatic device detection (CPU, CUDA, MPS) with fallback options
+- **Interactive Mode**: Command-line interface for easy image generation
+- **Batch Generation**: Generate multiple images at once for efficiency
+- **Memory Optimization**: Efficient attention mechanisms and CPU offloading for large models
+
+### Model Training & Fine-tuning
+
+- **Custom Training**: Fine-tune models on your own datasets for specific styles or subjects
+- **Memory Efficient**: Gradient checkpointing and CPU offload to handle large models
+- **Accelerated Training**: Support for mixed precision and gradient accumulation
+- **Checkpointing**: Automatic model saving during training to prevent data loss
+- **Progress Tracking**: Built-in logging and progress monitoring
+- **Dataset Flexibility**: Support for various dataset formats and structures
+
+### Developer Experience
+
+- **Standard Structure**: Proper Python package structure following best practices
+- **Type Hints**: Full type annotation support for better IDE experience
+- **CLI Interface**: Command-line tools for common tasks
+- **Extensible**: Easy to add new models and training strategies
+- **Testing**: Comprehensive test suite for reliability
+- **Documentation**: Detailed code documentation and examples
+
+## 📦 Installation
+
+### Prerequisites
+
+- Python 3.8 or higher
+- At least 8GB RAM (16GB recommended for training)
+- GPU with CUDA support (optional but recommended for faster generation)
+
+### From Source
+
+```bash
+# Clone the repository
+git clone <repository-url>
+cd image-gen-model
+
+# Create a virtual environment (recommended)
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+
+# Install in development mode
+pip install -e .
+```
+
+### Dependencies
+
+**Step 1: Install Core Dependencies**
+
+```bash
+# Install main dependencies first
+pip install -r requirements.txt
+```
+
+**Step 2: Install Optional Dependencies (if needed)**
+
+```bash
+# For development (testing and linting tools)
+pip install -r requirements-dev.txt
+
+# For performance optimization (install AFTER main requirements)
+pip install -r requirements-performance.txt
+
+# Or install everything at once using the package extras
+pip install -e ".[dev,training,performance]"
+```
+
+**Alternative: Install with Package Extras**
+
+```bash
+# For development (includes testing and linting tools)
+pip install -e ".[dev]"
+
+# For training (includes additional training tools)
+pip install -e ".[training]"
+
+# For maximum performance (includes optimization libraries)
+pip install -e ".[performance]"
+```
+
+### Verify Installation
+
+```bash
+# Test the installation
+python -c "from image_gen_model import ImageGenerator; print('Installation successful!')"
+```
+
+### Installation Troubleshooting
+
+**Issue: DeepSpeed installation fails**
+
+```bash
+# Solution: Install PyTorch first, then DeepSpeed separately
+pip install torch torchvision torchaudio
+pip install deepspeed
+```
+
+**Issue: xformers installation fails**
+
+```bash
+# Solution: Install PyTorch first, then xformers
+pip install torch torchvision torchaudio
+pip install xformers
+```
+
+**Issue: CUDA/GPU not detected**
+
+```bash
+# Check if CUDA is available
+python -c "import torch; print(f'CUDA available: {torch.cuda.is_available()}')"
+
+# If not available, install CPU-only PyTorch
+pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
+```
+
+**Issue: Out of memory during installation**
+
+```bash
+# Install packages one by one
+pip install torch
+pip install diffusers
+pip install transformers
+# ... continue with other packages
+```
+
+## 🎯 Quick Start
+
+### Generate Your First Image
+
+#### Interactive Mode (Easiest for Beginners)
+
+```bash
+python -m image_gen_model.cli generate --interactive
+```
+
+This will prompt you to enter a text description and save the generated image.
+
+#### Command Line (For Scripts and Automation)
+
+```bash
+python -m image_gen_model.cli generate \
+  --prompt "a beautiful sunset over mountains" \
+  --output sunset.png \
+  --num-images 3
+```
+
+#### Python API (For Custom Applications)
+
+```python
+from image_gen_model import ImageGenerator
+
+# Initialize the generator
+generator = ImageGenerator()
+
+# Generate an image
+image = generator.generate_and_save(
+    prompt="a futuristic city with flying cars",
+    output_path="city.png",
+    num_inference_steps=50,  # More steps = better quality
+    guidance_scale=7.5,      # How closely to follow the prompt
+    width=512,
+    height=512
+)
+
+print("Image generated successfully!")
+```
+
+### Understanding Generation Parameters
+
+**`num_inference_steps`** (Default: 50)
+
+- **What it does**: Number of denoising steps
+- **Higher values**: Better quality, slower generation
+- **Lower values**: Faster generation, lower quality
+- **Range**: 10-100 (50 is usually optimal)
+
+**`guidance_scale`** (Default: 7.5)
+
+- **What it does**: How closely to follow the text prompt
+- **Higher values**: More faithful to prompt, less creative
+- **Lower values**: More creative, less faithful to prompt
+- **Range**: 1.0-20.0 (7.5 is usually optimal)
+
+**`width` and `height`** (Default: 512x512)
+
+- **What it does**: Image dimensions
+- **Common sizes**: 512x512, 768x768, 1024x1024
+- **Note**: Some models work better with specific aspect ratios
+
+## 🏗️ Project Structure Deep Dive
+
+```
+image-gen-model/
+├── src/
+│   └── image_gen_model/          # Main package
+│       ├── __init__.py           # Package initialization
+│       ├── generator.py          # Image generation engine
+│       ├── trainer.py            # Model training system
+│       ├── config.py             # Configuration management
+│       └── cli.py               # Command-line interface
+├── configs/
+│   └── default.yaml             # Default configuration
+├── scripts/
+│   ├── example_generation.py    # Generation examples
+│   └── example_training.py      # Training examples
+├── tests/                       # Unit tests
+│   ├── __init__.py
+│   └── test_generator.py
+├── data/
+│   ├── models/                  # Downloaded model cache
+│   └── datasets/                # Training datasets
+├── docs/                        # Documentation
+├── requirements.txt             # Python dependencies
+├── setup.py                     # Package setup
+├── pyproject.toml              # Modern Python packaging
+├── Makefile                    # Build automation
+└── README.md                   # This file
+```
+
+### Core Components Explained
+
+**`generator.py`** - The Image Creation Engine
+
+```python
+class ImageGenerator:
+    """
+    Main class for generating images from text prompts.
+
+    This class handles:
+    - Model loading and initialization
+    - Device management (CPU/GPU)
+    - Image generation pipeline
+    - Memory optimization
+    """
+
+    def __init__(self, model_name, device, torch_dtype):
+        # Loads the AI model and configures it
+
+    def generate(self, prompt, **kwargs):
+        # Core generation method
+
+    def generate_and_save(self, prompt, output_path, **kwargs):
+        # Generate and save to file
+
+    def interactive_generate(self):
+        # Interactive command-line interface
+```
+
+**`trainer.py`** - The Learning System
+
+```python
+class ModelTrainer:
+    """
+    Handles model training and fine-tuning.
+
+    This class manages:
+    - Dataset loading and preprocessing
+    - Training loop implementation
+    - Checkpoint saving
+    - Progress monitoring
+    """
+
+    def train(self, dataset):
+        # Main training loop
+
+    def _setup_model(self):
+        # Initialize model components
+
+    def _setup_optimizer(self):
+        # Configure optimization algorithm
+```
+
+**`config.py`** - The Control Center
+
+```python
+@dataclass
+class Config:
+    """
+    Central configuration management.
+
+    Organizes all settings into logical groups:
+    - Model settings (which AI model to use)
+    - Generation settings (how to create images)
+    - Training settings (how to train models)
+    - Data settings (how to handle datasets)
+    """
+```
+
+## ⚙️ Configuration Deep Dive
+
+The package uses YAML configuration files for easy customization. Here's what each setting does:
+
+### Model Configuration
+
+```yaml
+model:
+  name: "runwayml/stable-diffusion-v1-5" # Which AI model to use
+  device: "auto" # auto, cpu, cuda, mps
+  torch_dtype: "float32" # float32, float16, bfloat16
+  enable_memory_efficient_attention: true # Reduce memory usage
+  enable_cpu_offload: false # Move parts to CPU to save GPU memory
+```
+
+**Model Options:**
+
+- `runwayml/stable-diffusion-v1-5`: Standard model, good balance
+- `stabilityai/stable-diffusion-xl-base-1.0`: Higher quality, larger
+- `CompVis/stable-diffusion-v1-4`: Alternative base model
+
+**Device Options:**
+
+- `auto`: Automatically choose the best available device
+- `cpu`: Use CPU only (slower but works on any computer)
+- `cuda`: Use NVIDIA GPU (fastest)
+- `mps`: Use Apple Silicon GPU (Mac only)
+
+### Generation Configuration
+
+```yaml
+generation:
+  num_inference_steps: 50 # Denoising steps (10-100)
+  guidance_scale: 7.5 # Prompt adherence (1.0-20.0)
+  width: 512 # Image width
+  height: 512 # Image height
+  num_images_per_prompt: 1 # How many images to generate
+  seed: null # Random seed for reproducibility
+```
+
+### Training Configuration
+
+```yaml
+training:
+  learning_rate: 1e-4 # How fast the model learns
+  batch_size: 1 # Images processed together
+  num_epochs: 100 # Complete dataset passes
+  gradient_accumulation_steps: 1 # Simulate larger batches
+  max_grad_norm: 1.0 # Prevent gradient explosion
+  warmup_steps: 500 # Gradual learning rate increase
+  save_steps: 500 # Save checkpoint every N steps
+  logging_steps: 10 # Log progress every N steps
+  output_dir: "./outputs" # Where to save trained models
+  mixed_precision: "fp16" # Use half precision for speed
+  gradient_checkpointing: true # Trade compute for memory
+```
+
+## 🔧 Advanced Usage
+
+### Custom Model Loading
+
+```python
+from image_gen_model import ImageGenerator
+import torch
+
+# Load a different model
+generator = ImageGenerator(
+    model_name="stabilityai/stable-diffusion-xl-base-1.0",  # SDXL model
+    device="cuda",                                          # Use GPU
+    torch_dtype=torch.float16                              # Half precision
+)
+
+# Generate with custom settings
+image = generator.generate(
+    prompt="a photorealistic portrait of a person",
+    num_inference_steps=100,    # High quality
+    guidance_scale=10.0,        # Very faithful to prompt
+    width=1024,                 # High resolution
+    height=1024
+)
+```
+
+### Training with Custom Configuration
+
+```python
+from image_gen_model import ModelTrainer, Config, ImageDataset
+
+# Create custom configuration
+config = Config()
+config.training.learning_rate = 5e-5      # Slower learning
+config.training.batch_size = 2            # Process 2 images at once
+config.training.num_epochs = 50           # Train for 50 epochs
+config.training.output_dir = "./my_model" # Custom output directory
+
+# Load your dataset
+dataset = ImageDataset(
+    data_path="./my_images",
+    tokenizer=None,  # Will be set by trainer
+    size=512,
+    center_crop=True,
+    random_flip=True
+)
+
+# Start training
+trainer = ModelTrainer(config)
+trainer.train(dataset)
+```
+
+### Batch Processing
+
+```python
+# Generate multiple images with different prompts
+prompts = [
+    "a sunset over mountains",
+    "a futuristic city",
+    "a cute cat",
+    "abstract art"
+]
+
+for i, prompt in enumerate(prompts):
+    generator.generate_and_save(
+        prompt=prompt,
+        output_path=f"batch_image_{i}.png",
+        num_inference_steps=30  # Faster for batch processing
+    )
+```
+
+## 🎨 Training Your Own Model
+
+### Preparing Your Dataset
+
+**1. Collect Images**
+
+- Gather 100-1000+ images of your subject/style
+- Ensure high quality and variety
+- Use consistent aspect ratios (square works best)
+
+**2. Create Captions**
+For each image, create a text file with the same name:
+
+```
+image1.jpg → image1.txt
+image2.jpg → image2.txt
+```
+
+**3. Dataset Structure**
+
+```
+data/datasets/
+├── images/
+│   ├── photo1.jpg
+│   ├── photo1.txt          # "a portrait of a person"
+│   ├── photo2.jpg
+│   ├── photo2.txt          # "a person in a garden"
+│   └── ...
+└── metadata.json           # Optional: structured data
+```
+
+**4. Caption Guidelines**
+
+- Be descriptive but concise
+- Include key visual elements
+- Use consistent terminology
+- Avoid overly complex descriptions
+
+### Training Process
+
+**1. Start Training**
+
+```bash
+python -m image_gen_model.cli train --config configs/default.yaml
+```
+
+**2. Monitor Progress**
+
+- Check the console output for loss values
+- Lower loss = better learning
+- Training typically takes 1-24 hours depending on dataset size
+
+**3. Use Your Trained Model**
+
+```python
+# Load your trained model
+generator = ImageGenerator(
+    model_name="./outputs/final_model",  # Path to your trained model
+    device="cuda"
+)
+
+# Generate images in your custom style
+image = generator.generate_and_save(
+    prompt="a person in your custom style",
+    output_path="custom_style.png"
+)
+```
+
+## 🧪 Examples and Tutorials
+
+### Basic Image Generation
+
+```python
+# See scripts/example_generation.py for complete examples
+from image_gen_model import ImageGenerator
+
+generator = ImageGenerator()
+
+# Simple generation
+image = generator.generate_and_save(
+    prompt="a beautiful landscape",
+    output_path="landscape.png"
+)
+
+# Advanced generation with custom parameters
+image = generator.generate_and_save(
+    prompt="a cyberpunk city at night",
+    output_path="cyberpunk.png",
+    num_inference_steps=75,    # High quality
+    guidance_scale=8.0,        # Strong prompt adherence
+    width=768,                 # Higher resolution
+    height=768,
+    seed=42                    # Reproducible results
+)
+```
+
+### Training Examples
+
+```python
+# See scripts/example_training.py for complete examples
+from image_gen_model import ModelTrainer, ImageDataset, Config
+
+# Load configuration
+config = Config()
+config.training.num_epochs = 10  # Short training for testing
+config.training.output_dir = "./test_output"
+
+# Create dataset
+dataset = ImageDataset(
+    data_path="./my_dataset",
+    tokenizer=None,  # Will be set by trainer
+    size=512
+)
+
+# Train model
+trainer = ModelTrainer(config)
+trainer.train(dataset)
+```
+
+## 🔍 Troubleshooting
+
+### Common Issues
+
+**1. Out of Memory Errors**
+
+```python
+# Solution: Enable memory optimizations
+config = Config()
+config.model.enable_memory_efficient_attention = True
+config.model.enable_cpu_offload = True
+config.training.gradient_checkpointing = True
+```
+
+**2. Slow Generation**
+
+```python
+# Solution: Use GPU and optimize settings
+generator = ImageGenerator(
+    device="cuda",                    # Use GPU
+    torch_dtype=torch.float16        # Half precision
+)
+
+# Reduce inference steps for faster generation
+image = generator.generate(
+    prompt="your prompt",
+    num_inference_steps=20  # Faster but lower quality
+)
+```
+
+**3. Poor Image Quality**
+
+```python
+# Solution: Increase quality parameters
+image = generator.generate(
+    prompt="your prompt",
+    num_inference_steps=100,  # More steps
+    guidance_scale=10.0,      # Stronger prompt adherence
+    width=1024,               # Higher resolution
+    height=1024
+)
+```
+
+**4. Training Not Working**
+
+- Check dataset format and file paths
+- Ensure captions are descriptive
+- Start with a small dataset (50-100 images)
+- Use lower learning rate (1e-5)
+
+### Performance Tips
+
+**For Generation:**
+
+- Use GPU when available
+- Enable memory efficient attention
+- Use appropriate image sizes (512x512 is usually optimal)
+- Batch multiple generations together
+
+**For Training:**
+
+- Use gradient checkpointing to save memory
+- Enable mixed precision training
+- Use appropriate batch sizes (1-4 depending on GPU memory)
+- Save checkpoints frequently
+
+## 📚 API Reference
+
+### ImageGenerator Class
+
+```python
+class ImageGenerator:
+    def __init__(self, model_name: str = "runwayml/stable-diffusion-v1-5",
+                 device: str = "auto", torch_dtype: torch.dtype = torch.float32):
+        """
+        Initialize the image generator.
+
+        Args:
+            model_name: Hugging Face model name or local path
+            device: Device to run on ("auto", "cpu", "cuda", "mps")
+            torch_dtype: PyTorch data type for the model
+        """
+
+    def generate(self, prompt: str, num_images: int = 1,
+                num_inference_steps: int = 50, guidance_scale: float = 7.5,
+                width: int = 512, height: int = 512,
+                seed: Optional[int] = None) -> Union[Image.Image, List[Image.Image]]:
+        """
+        Generate image(s) from text prompt.
+
+        Args:
+            prompt: Text description of the image to generate
+            num_images: Number of images to generate
+            num_inference_steps: Number of denoising steps
+            guidance_scale: How closely to follow the prompt
+            width: Image width
+            height: Image height
+            seed: Random seed for reproducibility
+
+        Returns:
+            PIL Image or list of PIL Images
+        """
+
+    def generate_and_save(self, prompt: str, output_path: str = "generated_image.png",
+                         **kwargs) -> Image.Image:
+        """
+        Generate image and save to file.
+
+        Args:
+            prompt: Text description of the image
+            output_path: Path to save the image
+            **kwargs: Additional arguments for generate()
+
+        Returns:
+            Generated PIL Image
+        """
+```
+
+### ModelTrainer Class
+
+```python
+class ModelTrainer:
+    def __init__(self, config: Config):
+        """
+        Initialize trainer.
+
+        Args:
+            config: Configuration object with training settings
+        """
+
+    def train(self, dataset: ImageDataset, validation_dataset: Optional[ImageDataset] = None):
+        """
+        Train the model.
+
+        Args:
+            dataset: Training dataset with image-caption pairs
+            validation_dataset: Optional validation dataset
+        """
+```
+
+## 🤝 Contributing
+
+We welcome contributions! Here's how to get started:
+
+### Development Setup
+
+```bash
+# Clone the repository
+git clone <repository-url>
+cd image-gen-model
+
+# Install in development mode
+pip install -e ".[dev]"
+
+# Install pre-commit hooks
+pre-commit install
+```
+
+### Making Changes
+
+1. Create a feature branch: `git checkout -b feature/your-feature`
+2. Make your changes
+3. Add tests for new functionality
+4. Run tests: `pytest tests/`
+5. Format code: `black src/ tests/`
+6. Check linting: `flake8 src/ tests/`
+7. Submit a pull request
+
+### Code Style
+
+- Follow PEP 8 guidelines
+- Use type hints for all functions
+- Add docstrings for all classes and methods
+- Write tests for new functionality
+
+## 📄 License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+## 🙏 Acknowledgments
+
+- [Hugging Face](https://huggingface.co/) for the Diffusers library
+- [Stability AI](https://stability.ai/) for Stable Diffusion models
+- [RunwayML](https://runwayml.com/) for the base Stable Diffusion model
+- The open-source AI community for continuous innovation
+
+---
+
+**Happy Image Generating! 🎨✨**
+
+For more help, check out the examples in the `scripts/` directory or open an issue on GitHub.

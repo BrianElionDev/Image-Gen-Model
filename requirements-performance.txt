@@ -1,0 +1,26 @@
+# Performance optimization packages
+# Install these AFTER installing the main requirements.txt
+# 
+# Installation order:
+# 1. pip install -r requirements.txt
+# 2. pip install -r requirements-performance.txt
+
+# Ensure torch is available for building these packages (CPU-only)
+torch>=2.1.0,<2.2.0
+
+# Core dependencies (matching main requirements)
+diffusers>=0.21.0,<0.30.0
+transformers>=4.30.0,<4.40.0
+numpy>=1.24.0,<2.0.0
+
+# Memory efficient attention (requires torch to be installed first)
+# Note: xformers may not work well with CPU-only PyTorch
+# xformers>=0.0.20
+
+# For large scale training (requires torch to be installed first)
+# Note: deepspeed has build issues on Windows, install manually if needed
+# deepspeed>=0.10.0
+
+# Flash attention for even better performance
+# Note: flash-attn may not work well with CPU-only PyTorch
+# flash-attn>=2.0.0
